@@ -1,9 +1,22 @@
 spring:
   application:
     name: backend
+  datasource:
+    url: jdbc:postgresql://localhost:5433/${DB_NAME:cloudparcel}
+    username: ${DB_USERNAME:cloudparcel}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
 
 server:
   port: 8080
+
 
 management:
   endpoints:
